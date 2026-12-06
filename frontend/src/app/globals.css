@@ -1,0 +1,1453 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Premium black color system */
+    --bg-primary: #080A0C;
+    --bg-secondary: #0D1115;
+    --bg-card: #12171C;
+    --bg-elevated: #181F25;
+    --border-color: #29323A;
+
+    /* Typography colors */
+    --text-primary: #F4F6F8;
+    --text-secondary: #9AA5AE;
+    --text-muted: #68747E;
+
+    /* Silver / chrome accents */
+    --accent-white: #F1F4F6;
+    --accent-silver: #DCE2E9;
+    --accent-chrome: #E2E2E2;
+    --accent-graphite: #8A8A8A;
+
+    /* Technology accents — cyan interaction, arctic depth, amber warning */
+    --accent-cyan: #51B9D6;
+    --accent-arc: #51B9D6;
+    --accent-amber: #E9AE55;
+
+    /* Functional status - used only for real security signals */
+    --accent-success: #43BE91;
+    --accent-warn: #E9AE55;
+    --accent-danger: #E87570;
+
+    /* Borders */
+    --border-hover: #444444;
+
+    /* HSL values for Tailwind integration */
+    --background: 0 0% 2%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 2%;
+    --secondary: 0 0% 6%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 4%;
+    --muted-foreground: 0 0% 52%;
+    --accent: 0 0% 9%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 96%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 0% 75%;
+    --radius: 0.375rem;
+  }
+
+  .dark {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 2%;
+    --secondary: 0 0% 6%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 4%;
+    --muted-foreground: 0 0% 52%;
+    --accent: 0 0% 9%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 96%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 0% 75%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Editorial heading face across the product — Sora */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    font-weight: 600;
+  }
+
+  h1 { font-size: clamp(2rem, 4.5vw, 2.375rem); letter-spacing: -0.03em; }
+  h2 { font-size: clamp(1.4rem, 3vw, 1.5625rem); letter-spacing: -0.025em; font-weight: 500; }
+  h3 { font-size: clamp(1.15rem, 2.2vw, 1.1875rem); letter-spacing: -0.02em; font-weight: 500; }
+  h4 { font-size: 1.125rem; letter-spacing: -0.015em; font-weight: 500; }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimal black scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Premium flat surfaces - no glows, no gradients */
+.hex-panel {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.hex-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hex-card:hover {
+  border-color: var(--border-hover);
+}
+
+.hex-row-active {
+  background-color: var(--bg-card);
+  border: 1px solid var(--text-muted);
+}
+
+/* Restrained chrome sweep for focal labels (AnimatedGradientText) */
+.hex-animated-gradient-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--agt-from, #E2E2E2) 0%,
+    var(--agt-soft-from, #DDE2E8) 28%,
+    var(--agt-to, #8A8A8A) 52%,
+    var(--agt-soft-to, #B8B8B8) 76%,
+    var(--agt-from, #E2E2E2) 100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation-name: hex-gradient-sweep;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes hex-gradient-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+/* Technical grid backdrop for hero / section depth */
+.hex-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Fine blueprint grid for dashboard / command surfaces */
+.hex-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Slow vertical scanline for HUD panels */
+@keyframes hex-scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.hex-scanline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 34%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  animation: hex-scanline 7s linear infinite;
+}
+
+/* Pulsing status dot */
+@keyframes hex-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.hex-pulse-dot {
+  animation: hex-pulse-dot 2.4s ease-in-out infinite;
+}
+
+/* ============================================================
+   Cinematic route transition — scaled by --hcd (per-variant duration)
+   departure → signature → scan/grid → dissolve → page reveal
+   ============================================================ */
+
+/* --- Incoming page: entrance blur (self-cleaning, no fill) --- */
+@keyframes hex-cine-blur {
+  from {
+    filter: blur(14px);
+  }
+  to {
+    filter: blur(0px);
+  }
+}
+
+.hex-cine-page {
+  animation: hex-cine-blur 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+  will-change: transform, opacity;
+}
+
+/* --- Content settle: headings first, then cards/panels --- */
+@keyframes hex-cine-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hex-cine-page h1,
+.hex-cine-page h2,
+.hex-cine-page h3 {
+  animation: hex-cine-rise 550ms cubic-bezier(0.22, 1, 0.36, 1) both 550ms;
+}
+
+.hex-cine-page .hex-card,
+.hex-cine-page .hex-panel {
+  animation: hex-cine-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both 700ms;
+}
+
+/* --- Overlay timeline helpers (all on one var(--hcd, 1500ms) linear clock) --- */
+.hc-dim {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  animation: hc-dim-kf var(--hcd, 1500ms) linear both;
+}
+
+@keyframes hc-dim-kf {
+  0% { opacity: 0; }
+  19% { opacity: 0.5; }
+  62% { opacity: 0.5; }
+  83% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.hc-atmo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    transparent 30%,
+    rgba(0, 0, 0, 0.75) 100%
+  );
+  animation: hc-atmo-kf var(--hcd, 1500ms) linear both;
+}
+
+@keyframes hc-atmo-kf {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  62% { opacity: 1; }
+  84% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.hc-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 55% 45% at 50% 50%,
+    rgba(255, 255, 255, 0.07),
+    transparent 70%
+  );
+  animation: hc-light-kf var(--hcd, 1500ms) linear both;
+}
+
+@keyframes hc-light-kf {
+  0%, 18% { opacity: 0; }
+  32%, 58% { opacity: 1; }
+  80%, 100% { opacity: 0; }
+}
+
+.hc-particles {
+  position: absolute;
+  inset: 0;
+  animation: hc-env-kf var(--hcd, 1500ms) linear both;
+}
+
+@keyframes hc-env-kf {
+  0%, 16% { opacity: 0; }
+  26%, 74% { opacity: 1; }
+  86%, 100% { opacity: 0; }
+}
+
+.hc-p {
+  position: absolute;
+  border-radius: 9999px;
+  background: #d9d9d9;
+  opacity: 0.2;
+  animation: hc-p-kf 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes hc-p-kf {
+  0%, 100% { transform: translate(0, 0); opacity: 0.12; }
+  50% { transform: translate(var(--dx, 0px), -14px); opacity: 0.65; }
+}
+
+/* --- Chrome portal --- */
+.hc-portal-wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hc-portal {
+  position: relative;
+  width: min(74vmin, 560px);
+  aspect-ratio: 1;
+  animation: hc-portal-kf var(--hcd, 1500ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes hc-portal-kf {
+  0%, 16% { opacity: 0; transform: scale(0.5) rotate(-7deg); }
+  24% { opacity: 1; transform: scale(1.0) rotate(0deg); }
+  44% { opacity: 1; transform: scale(1.05) rotate(0deg); }
+  63% { opacity: 1; transform: scale(1.0) rotate(0deg); }
+  84%, 100% { opacity: 0; transform: scale(1.75) rotate(4deg); }
+}
+
+/* Soft halo behind the ring assembly — layered radial light, no filters */
+.hc-portal-halo {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.03) 42%,
+    transparent 68%
+  );
+  animation: hc-halo-kf var(--hcd, 1500ms) linear both;
+}
+
+@keyframes hc-halo-kf {
+  0%, 16% { opacity: 0; transform: scale(0.7); }
+  30%, 60% { opacity: 1; transform: scale(1); }
+  84%, 100% { opacity: 0; transform: scale(1.3); }
+}
+
+/* Rotating specular sheen masked to the ring band — one masked conic
+   gradient, infinitely rotating but unmounted with the overlay. */
+.hc-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.02) 40deg,
+    rgba(255, 255, 255, 0.16) 90deg,
+    rgba(255, 255, 255, 0.03) 140deg,
+    transparent 190deg,
+    transparent 360deg
+  );
+  -webkit-mask-image: radial-gradient(
+    circle,
+    transparent 24%,
+    black 30%,
+    black 90%,
+    transparent 95%
+  );
+  mask-image: radial-gradient(
+    circle,
+    transparent 24%,
+    black 30%,
+    black 90%,
+    transparent 95%
+  );
+  animation: hc-sheen-rot 2.8s linear infinite;
+}
+
+@keyframes hc-sheen-rot {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hc-rot {
+  to { transform: rotate(360deg); }
+}
+
+.hc-spin-a { animation: hc-rot 18s linear infinite; }
+.hc-spin-b { animation: hc-rot 26s linear infinite reverse; }
+.hc-spin-c { animation: hc-rot 11s linear infinite; }
+.hc-spin-d { animation: hc-rot 34s linear infinite reverse; }
+.hc-spin-e { animation: hc-rot 20s linear infinite; }
+
+/* --- Phase 3: technical grid --- */
+.hc-gridfx {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 50%,
+    black 25%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 50%,
+    black 25%,
+    transparent 78%
+  );
+  opacity: 0;
+  animation: hc-grid-kf var(--hcd, 1500ms) linear both;
+}
+
+@keyframes hc-grid-kf {
+  0%, 44% { opacity: 0; }
+  50%, 60% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+
+/* --- Phase 3: horizontal scan band --- */
+.hc-scanband {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22vh;
+  transform: translateY(-30vh);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.03) 62%,
+    transparent
+  );
+  animation: hc-scanband-kf var(--hcd, 1500ms) cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+@keyframes hc-scanband-kf {
+  0%, 43% { transform: translateY(-30vh); opacity: 0; }
+  47% { opacity: 1; }
+  63%, 100% { transform: translateY(130vh); opacity: 0; }
+}
+
+.hc-beamline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 16%,
+    #F1F4F6 50%,
+    rgba(255, 255, 255, 0.55) 84%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 6px rgba(255, 255, 255, 0.4),
+    0 0 22px rgba(255, 255, 255, 0.14);
+}
+
+/* Concentrated light source around the beam core */
+.hc-flare {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62vw;
+  height: 16vh;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.10),
+    rgba(255, 255, 255, 0.03) 55%,
+    transparent 75%
+  );
+}
+
+/* ============================================================
+   Route-transition signatures — one distinct visual per page.
+   All one-shots run on the shared --hcd clock (percentage keyframes).
+   ============================================================ */
+
+/* --- command (dashboard): panels assemble over ignited grid --- */
+.hc-sig-cmd {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hc-cmd-panel {
+  width: clamp(70px, 12vw, 130px);
+  height: 34vh;
+  border: 1px solid rgba(56, 217, 245, 0.35);
+  border-radius: 6px;
+  background: linear-gradient(to bottom, rgba(56, 217, 245, 0.07), rgba(56, 217, 245, 0.015));
+  opacity: 0;
+  transform: translateY(26px) scaleY(0.55);
+  animation: hc-cmd-panel var(--hcd, 1500ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--hcd, 1500ms) * (0.12 + var(--i, 0) * 0.08));
+}
+
+@keyframes hc-cmd-panel {
+  0% { opacity: 0; transform: translateY(26px) scaleY(0.55); }
+  45% { opacity: 1; transform: none; }
+  78%, 100% { opacity: 0; transform: translateY(-16px); }
+}
+
+.hc-v-command .hc-beamline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 217, 245, 0.6) 16%,
+    #51B9D6 50%,
+    rgba(56, 217, 245, 0.6) 84%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 6px rgba(56, 217, 245, 0.4),
+    0 0 22px rgba(56, 217, 245, 0.14);
+}
+
+/* --- scan (scanner): expanding range rings + vertical scan line --- */
+.hc-sig-scan {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hc-scan-ring {
+  position: absolute;
+  width: min(58vmin, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(220, 226, 233, 0.55);
+  opacity: 0;
+  animation: hc-scan-ring var(--hcd, 1500ms) ease-out both;
+  animation-delay: calc(var(--hcd, 1500ms) * var(--i, 0) * 0.14);
+}
+
+@keyframes hc-scan-ring {
+  0% { opacity: 0; transform: scale(0.15); }
+  32% { opacity: 0.85; }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+
+.hc-scan-line {
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(56, 217, 245, 0.85),
+    transparent
+  );
+  opacity: 0;
+  animation: hc-scan-line var(--hcd, 1500ms) linear both;
+}
+
+@keyframes hc-scan-line {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  72% { transform: translateX(100vw); opacity: 1; }
+  76%, 100% { transform: translateX(100vw); opacity: 0; }
+}
+
+.hc-v-scan .hc-beamline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 217, 245, 0.6) 16%,
+    #51B9D6 50%,
+    rgba(56, 217, 245, 0.6) 84%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 6px rgba(56, 217, 245, 0.4),
+    0 0 22px rgba(56, 217, 245, 0.14);
+}
+
+/* --- network (threat intel): nodes pop, edges draw --- */
+.hc-sig-network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hc-net-edge {
+  stroke: rgba(102, 139, 255, 0.55);
+  stroke-width: 0.35;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: hc-net-draw var(--hcd, 1500ms) ease-out both;
+}
+
+@keyframes hc-net-draw {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  10% { opacity: 1; }
+  58% { stroke-dashoffset: 0; }
+  82%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.hc-net-node {
+  fill: #51B9D6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hc-net-pop var(--hcd, 1500ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hc-net-pop {
+  0% { opacity: 0; transform: scale(0.2); }
+  30% { opacity: 1; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(0.85); }
+}
+
+/* --- archive (history/resources): timeline lines, sequential --- */
+.hc-sig-archive {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(10px, 2.4vh, 22px);
+  padding: 0 14%;
+}
+
+.hc-arc-line {
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(220, 226, 233, 0.75),
+    rgba(220, 226, 233, 0.08)
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  animation: hc-arc-line var(--hcd, 1500ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--hcd, 1500ms) * (0.14 + var(--i, 0) * 0.09));
+}
+
+@keyframes hc-arc-line {
+  0% { opacity: 0; transform: scaleX(0); }
+  40% { opacity: 1; transform: scaleX(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+/* --- config (settings): technical columns rise into place --- */
+.hc-sig-config {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 40px);
+  padding-bottom: 20vh;
+}
+
+.hc-cfg-col {
+  width: clamp(56px, 9vw, 110px);
+  height: 30vh;
+  border: 1px solid rgba(220, 226, 233, 0.28);
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(
+    to top,
+    rgba(220, 226, 233, 0.13),
+    rgba(220, 226, 233, 0.03)
+  );
+  opacity: 0;
+  transform: translateY(34px);
+  animation: hc-cfg-col var(--hcd, 1500ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--hcd, 1500ms) * (0.13 + var(--i, 0) * 0.09));
+}
+
+@keyframes hc-cfg-col {
+  0% { opacity: 0; transform: translateY(34px); }
+  45% { opacity: 1; transform: none; }
+  80%, 100% { opacity: 0; transform: translateY(-18px); }
+}
+
+/* --- access (login): shield outline draws + auth scan line --- */
+.hc-sig-access {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hc-shield-path {
+  stroke: #DCE2E9;
+  stroke-width: 1;
+  fill: none;
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  opacity: 0;
+  animation: hc-shield-draw var(--hcd, 1500ms) ease-in-out both;
+}
+
+.hc-shield-inner {
+  stroke: rgba(56, 217, 245, 0.65);
+  stroke-dasharray: 260;
+  animation-delay: calc(var(--hcd, 1500ms) * 0.22);
+}
+
+@keyframes hc-shield-draw {
+  0% { stroke-dashoffset: 340; opacity: 0; }
+  12% { opacity: 1; }
+  52% { stroke-dashoffset: 0; opacity: 1; }
+  82%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.hc-access-scan {
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 217, 245, 0.9),
+    transparent
+  );
+  opacity: 0;
+  animation: hc-access-scan var(--hcd, 1500ms) linear both;
+}
+
+@keyframes hc-access-scan {
+  0%, 30% { transform: translateY(0); opacity: 0; }
+  36% { opacity: 1; }
+  68% { transform: translateY(58vh); opacity: 1; }
+  74%, 100% { transform: translateY(58vh); opacity: 0; }
+}
+
+.hc-v-access .hc-beamline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 217, 245, 0.6) 16%,
+    #51B9D6 50%,
+    rgba(56, 217, 245, 0.6) 84%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 6px rgba(56, 217, 245, 0.4),
+    0 0 22px rgba(56, 217, 245, 0.14);
+}
+
+/* --- identity (register): circular security frame assembles --- */
+.hc-sig-identity {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hc-id-ring {
+  fill: none;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.hc-id-ring-1 {
+  stroke: rgba(220, 226, 233, 0.7);
+  stroke-dasharray: 70 400;
+  animation: hc-id-ring-a var(--hcd, 1500ms) linear both;
+}
+
+.hc-id-ring-2 {
+  stroke: rgba(102, 139, 255, 0.55);
+  stroke-dasharray: 46 380;
+  animation: hc-id-ring-b var(--hcd, 1500ms) linear both;
+  animation-delay: calc(var(--hcd, 1500ms) * 0.12);
+}
+
+@keyframes hc-id-ring-a {
+  0% { opacity: 0; transform: rotate(-80deg) scale(0.9); }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(200deg) scale(1.04); }
+}
+
+@keyframes hc-id-ring-b {
+  0% { opacity: 0; transform: rotate(80deg) scale(0.9); }
+  22% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(-160deg) scale(1.04); }
+}
+
+.hc-id-core {
+  fill: #51B9D6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hc-id-core var(--hcd, 1500ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--hcd, 1500ms) * 0.3);
+}
+
+@keyframes hc-id-core {
+  0% { opacity: 0; transform: scale(0.3); }
+  35% { opacity: 1; transform: scale(1); }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+
+/* --- report: severity bar + sweep --- */
+.hc-sig-report {
+  position: absolute;
+  inset: 0;
+}
+
+.hc-report-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #E87570 0%,
+    #E9AE55 34%,
+    #43BE91 68%,
+    #9AA5AE 100%
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  animation: hc-report-bar var(--hcd, 1500ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hc-report-bar {
+  0% { opacity: 0; transform: scaleX(0); }
+  30% { opacity: 1; transform: scaleX(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+.hc-report-dot {
+  position: absolute;
+  top: 7px;
+  left: 7%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E87570;
+  box-shadow: 0 0 10px rgba(229, 57, 53, 0.55);
+  opacity: 0;
+  animation: hc-report-dot var(--hcd, 1500ms) ease-out both;
+  animation-delay: calc(var(--hcd, 1500ms) * 0.12);
+}
+
+@keyframes hc-report-dot {
+  0% { opacity: 0; transform: scale(0.4); }
+  25% { opacity: 1; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(1); }
+}
+
+.hc-report-sweep {
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(220, 226, 233, 0.65),
+    transparent
+  );
+  opacity: 0;
+  animation: hc-report-sweep var(--hcd, 1500ms) linear both;
+  animation-delay: calc(var(--hcd, 1500ms) * 0.18);
+}
+
+@keyframes hc-report-sweep {
+  0% { transform: translateX(0); opacity: 0; }
+  14% { opacity: 1; }
+  70% { transform: translateX(100vw); opacity: 1; }
+  76%, 100% { transform: translateX(100vw); opacity: 0; }
+}
+
+/* --- variant accent on the shared scan band --- */
+.hc-v-identity .hc-beamline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 217, 245, 0.6) 16%,
+    #51B9D6 50%,
+    rgba(56, 217, 245, 0.6) 84%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 6px rgba(56, 217, 245, 0.4),
+    0 0 22px rgba(56, 217, 245, 0.14);
+}
+
+.hc-v-report .hc-beamline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(220, 226, 233, 0.55) 16%,
+    #DCE2E9 50%,
+    rgba(220, 226, 233, 0.55) 84%,
+    transparent 100%
+  );
+}
+
+/* Hero scan-light — a soft cyan band crossing the shield every ~9s.
+   Mostly transparent; reads as a controlled inspection sweep. */
+@keyframes hex-hero-scan-kf {
+  0%, 62% { transform: translateX(-30vw); opacity: 0; }
+  66% { opacity: 0.5; }
+  78% { transform: translateX(130vw); opacity: 0.5; }
+  82%, 100% { transform: translateX(130vw); opacity: 0; }
+}
+
+.hex-hero-scan {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 18vw;
+  min-width: 120px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 217, 245, 0.05) 30%,
+    rgba(56, 217, 245, 0.16) 50%,
+    rgba(56, 217, 245, 0.05) 70%,
+    transparent
+  );
+  animation: hex-hero-scan-kf 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* ============================================================
+   Midnight Aurora — homepage environment (homepage-scoped)
+   ============================================================ */
+
+.aur-base {
+  background:
+    radial-gradient(120% 90% at 50% 0%, #0D1115 0%, transparent 55%),
+    linear-gradient(180deg, #080A0C 0%, #0A0A0A 52%, #0D1115 100%);
+}
+
+/* Aurora formations — oversized soft radial masses, slow drift.
+   Gradients are pre-blurred (no filter cost). */
+.aur-blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.aur-blob-1 {
+  width: 62vmax; height: 46vmax; left: -18vmax; top: -14vmax;
+  background: radial-gradient(closest-side, rgba(56, 217, 245, 0.13), rgba(56, 217, 245, 0.04) 45%, transparent 72%);
+  animation: aur-drift-a 26s ease-in-out infinite alternate;
+}
+
+.aur-blob-2 {
+  width: 56vmax; height: 44vmax; right: -16vmax; top: 4vmax;
+  background: radial-gradient(closest-side, rgba(167, 139, 250, 0.12), rgba(167, 139, 250, 0.035) 45%, transparent 72%);
+  animation: aur-drift-b 32s ease-in-out infinite alternate;
+}
+
+.aur-blob-3 {
+  width: 58vmax; height: 42vmax; right: -10vmax; bottom: -18vmax;
+  background: radial-gradient(closest-side, rgba(56, 217, 169, 0.09), rgba(56, 217, 169, 0.025) 45%, transparent 72%);
+  animation: aur-drift-c 30s ease-in-out infinite alternate;
+}
+
+.aur-blob-4 {
+  width: 50vmax; height: 38vmax; left: 8vmax; bottom: -16vmax;
+  background: radial-gradient(closest-side, rgba(242, 182, 109, 0.08), rgba(242, 182, 109, 0.02) 45%, transparent 72%);
+  animation: aur-drift-a 36s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes aur-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); }
+}
+
+@keyframes aur-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(-7vmax, 5vmax, 0) scale(0.95); }
+}
+
+@keyframes aur-drift-c {
+  from { transform: translate3d(0, 0, 0) scale(0.96); }
+  to { transform: translate3d(-5vmax, -4vmax, 0) scale(1.1); }
+}
+
+/* Pinned accent glows — concentrated cyan / violet / blue light sources */
+.aur-glow {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.aur-glow-cyan {
+  width: 34vmax; height: 26vmax; right: 6%; top: 12%;
+  background: radial-gradient(closest-side, rgba(56, 217, 245, 0.16), transparent 70%);
+  animation: aur-pulse 11s ease-in-out infinite;
+}
+
+.aur-glow-violet {
+  width: 30vmax; height: 24vmax; left: 4%; bottom: 16%;
+  background: radial-gradient(closest-side, rgba(167, 139, 250, 0.13), transparent 70%);
+  animation: aur-pulse 14s ease-in-out infinite reverse;
+}
+
+.aur-glow-blue {
+  width: 38vmax; height: 20vmax; left: 30%; top: -8%;
+  background: radial-gradient(closest-side, rgba(242, 182, 109, 0.09), transparent 70%);
+  animation: aur-pulse 17s ease-in-out infinite;
+}
+
+@keyframes aur-pulse {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Perspective floor grid — recedes toward horizon */
+.aur-grid {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -6%;
+  height: 62%;
+  background-image:
+    linear-gradient(to right, rgba(216, 222, 232, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(216, 222, 232, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(700px) rotateX(62deg);
+  transform-origin: bottom center;
+  -webkit-mask-image: linear-gradient(to top, black 30%, transparent 92%);
+  mask-image: linear-gradient(to top, black 30%, transparent 92%);
+  opacity: 0.8;
+}
+
+/* Floating particles — slow vertical drift with lateral wander */
+.aur-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.aur-p {
+  position: absolute;
+  border-radius: 9999px;
+  background: #DCE2E9;
+  opacity: 0.35;
+  animation: aur-p-kf 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Multicolour accent particles — cyan, violet, emerald, amber, rose */
+.aur-particles .aur-p:nth-child(5n+1) { background: #51B9D6; }
+.aur-particles .aur-p:nth-child(5n+2) { background: #9D91DB; }
+.aur-particles .aur-p:nth-child(5n+3) { background: #43BE91; }
+.aur-particles .aur-p:nth-child(5n+4) { background: #E9AE55; }
+.aur-particles .aur-p:nth-child(5n+5) { background: #E87570; }
+
+@keyframes aur-p-kf {
+  0%, 100% { transform: translate(0, 0); opacity: 0.18; }
+  50% { transform: translate(var(--dx, 0px), -22px); opacity: 0.6; }
+}
+
+/* Distant glowing network nodes */
+.aur-nodes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.aur-node {
+  fill: #DCE2E9;
+  opacity: 0.3;
+  animation: aur-node-kf 5s ease-in-out infinite;
+}
+
+.aur-nodes circle:nth-child(3n+1) { fill: #51B9D6; }
+.aur-nodes circle:nth-child(3n+2) { fill: #9D91DB; }
+.aur-nodes circle:nth-child(3n)   { fill: #43BE91; }
+
+@keyframes aur-node-kf {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.55; }
+}
+
+/* Cinematic vignette */
+.aur-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 95% 85% at 50% 42%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+
+/* Capability section — subtle blue atmosphere band */
+.aur-band {
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(167, 139, 250, 0.07), transparent 70%),
+    linear-gradient(180deg, transparent, rgba(13, 13, 13, 0.7) 40%, transparent);
+}
+
+/* Security network — edges draw in, nodes breathe */
+.net-edge {
+  stroke-dasharray: 5 7;
+  animation: net-edge-flow 3.2s linear infinite;
+}
+
+@keyframes net-edge-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+.net-node {
+  animation: net-node-pulse 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes net-node-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Report-card mini viz — document skeleton lines + badge */
+.pv-doc {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+.pv-doc-line {
+  display: block;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(220, 232, 247, 0.4), rgba(54, 221, 245, 0.25));
+  animation: pv-doc-line 2.6s ease-in-out infinite;
+}
+
+@keyframes pv-doc-line {
+  0%, 100% { opacity: 0.45; transform: scaleX(0.9); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+.pv-doc-badge {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 26px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(242, 166, 90, 0.6);
+  background: rgba(242, 166, 90, 0.12);
+  animation: pv-doc-badge 2.6s ease-in-out infinite;
+}
+
+@keyframes pv-doc-badge {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ============================================================
+   Landing platform-panel mini visualizations (.pv-*)
+   ============================================================ */
+
+.pv-frame {
+  position: relative;
+  height: 84px;
+  border-radius: 8px;
+  background: #080A0C;
+  border: 1px solid #232A33;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* scan — corner brackets + sweeping cyan line */
+.pv-scan .pv-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid rgba(56, 217, 245, 0.7);
+}
+
+.pv-c-tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+.pv-c-tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+.pv-c-bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+.pv-c-br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+.pv-sweep {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, #51B9D6, transparent);
+  animation: pv-sweep 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes pv-sweep {
+  0%, 30% { transform: translateX(8px); opacity: 0; }
+  38% { opacity: 1; }
+  70% { transform: translateX(120px); opacity: 1; }
+  78%, 100% { transform: translateX(120px); opacity: 0; }
+}
+
+/* network — nodes pop, edges draw, slow ambient loop */
+.pv-edge {
+  stroke: rgba(102, 139, 255, 0.5);
+  stroke-width: 0.8;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: pv-edge 3.4s ease-in-out infinite;
+}
+
+@keyframes pv-edge {
+  0%, 12% { stroke-dashoffset: 60; opacity: 0; }
+  30% { stroke-dashoffset: 0; opacity: 1; }
+  78%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.pv-node {
+  fill: #DCE2E9;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pv-node 3.4s ease-out infinite;
+}
+
+.pv-node-hot { fill: #51B9D6; }
+
+@keyframes pv-node {
+  0%, 18% { opacity: 0; transform: scale(0.4); }
+  34% { opacity: 1; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(0.8); }
+}
+
+/* history — staggered bars rising like a timeline */
+.pv-bars {
+  gap: 8px;
+  padding: 0 18px;
+}
+
+.pv-bar {
+  flex: 1;
+  max-width: 22px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(to top, rgba(220, 226, 233, 0.55), rgba(56, 217, 245, 0.35));
+  transform-origin: bottom;
+  animation: pv-bar 2.8s ease-in-out infinite;
+}
+
+@keyframes pv-bar {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.7; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ============================================================
+   Phase 3 — micro-interactions & security visualizations
+   ============================================================ */
+
+/* Security radar sweep + nodes */
+@keyframes hr-sweep-rot {
+  to { transform: rotate(360deg); }
+}
+
+.hr-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 160ms ease;
+  cursor: pointer;
+}
+
+.hr-node:hover {
+  transform: scale(1.7);
+}
+
+@keyframes hr-node-ping {
+  0%, 100% { opacity: 0.14; }
+  50% { opacity: 0.3; }
+}
+
+.hr-node-ping {
+  animation: hr-node-ping 2.8s ease-in-out infinite;
+}
+
+/* Animated metallic border — slow conic sweep, silver only.
+   Apply to a positioned element; renders as a 1px rotating ring. */
+.hex-edge-flow {
+  position: relative;
+}
+
+.hex-edge-flow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.05) 40deg,
+    rgba(255, 255, 255, 0.55) 90deg,
+    rgba(255, 255, 255, 0.12) 140deg,
+    transparent 190deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: hr-sweep-rot 9s linear infinite;
+  pointer-events: none;
+}
+
+/* Metallic shine sweep for primary buttons — a soft specular band that
+   crosses the button on hover. Subtle, transform-only. */
+.hex-btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.hex-btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -30%;
+  width: 34%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(-160%) skewX(-12deg);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hex-btn-shine:hover::after {
+  transform: translateX(560%) skewX(-12deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Global visible focus fallback for elements without an explicit ring */
+:focus-visible {
+  outline: 2px solid #E9AE55;
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
