@@ -57,7 +57,7 @@ function buildEvidence(verifications: VerificationRecord[]): EvidenceItem[] {
       });
     }
     // Headers
-    const missing = scan.missing_headers;
+    const missing = scan.missing_headers ?? [];
     items.push({
       id: `ev-hdr-${scan.scan_id}`, kind: "header",
       title: `Response headers — ${scan.domain}`, source: scan.normalized_url,

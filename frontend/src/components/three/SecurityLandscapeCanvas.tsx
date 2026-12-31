@@ -13,12 +13,12 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
  */
 
 const COL = {
-  cyan: 0x38d9f5,
-  emerald: 0x38d9a9,
-  amber: 0xf2b66d,
-  violet: 0xa78bfa,
-  rose: 0xf47c91,
-  silver: 0xd8dee8,
+  amber: 0xd99a42,
+  silver: 0xa0a0a0,
+  charcoal: 0x111313,
+  deepBlack: 0x080909,
+  emerald: 0x00ff80,
+  cyan: 0x00ffff,
 };
 
 function rng(seed: number) {
@@ -56,13 +56,13 @@ export function SecurityLandscapeCanvas({ scanActive = false }: { scanActive?: b
     const renderer = new THREE.WebGLRenderer({ antialias: !lowPower, alpha: true, powerPreference: lowPower ? "low-power" : "high-performance" });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lowPower ? 1.25 : 1.75));
     renderer.setSize(W, H);
-    renderer.setClearColor(0x050505, 1);
+    renderer.setClearColor(COL.deepBlack, 1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x050505, 0.045);
+    scene.fog = new THREE.FogExp2(COL.deepBlack, 0.045);
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
@@ -71,16 +71,15 @@ export function SecurityLandscapeCanvas({ scanActive = false }: { scanActive?: b
 
     scene.add(new THREE.AmbientLight(0xffffff, 0.15));
     const key = new THREE.DirectionalLight(0xffffff, 1.0); key.position.set(6, 10, 8); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xd8dee8, 0.5); rim.position.set(-8, 4, -6); scene.add(rim);
-    const cyan = new THREE.DirectionalLight(COL.cyan, 0.5); cyan.position.set(-6, 2, 6); scene.add(cyan);
-    const violet = new THREE.DirectionalLight(COL.violet, 0.35); violet.position.set(7, -2, -8); scene.add(violet);
-    const amber = new THREE.PointLight(COL.amber, 5, 20); amber.position.set(4, -3, 5); scene.add(amber);
+    const rim = new THREE.DirectionalLight(COL.silver, 0.5); rim.position.set(-8, 4, -6); scene.add(rim);
+    const accent = new THREE.DirectionalLight(COL.amber, 0.6); accent.position.set(-6, 2, 6); scene.add(accent);
+    const amberPoint = new THREE.PointLight(COL.amber, 8, 20); amberPoint.position.set(4, -3, 5); scene.add(amberPoint);
 
     const world = new THREE.Group();
     scene.add(world);
     const rand = rng(1337);
     const nodeMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, metalness: 0.85, roughness: 0.3 });
-    const edgeMat = new THREE.LineBasicMaterial({ color: COL.cyan, transparent: true, opacity: 0.28 });
+    const edgeMat = new THREE.LineBasicMaterial({ color: COL.amber, transparent: true, opacity: 0.28 });
 
     // --- layered hex platforms ---
     const platforms: { mesh: THREE.Mesh; nodes: THREE.Vector3[] }[] = [];
@@ -92,14 +91,14 @@ export function SecurityLandscapeCanvas({ scanActive = false }: { scanActive?: b
     for (const p of platformDefs) {
       const plat = new THREE.Mesh(
         new THREE.CylinderGeometry(p.r, p.r * 1.06, 0.18, 6),
-        new THREE.MeshStandardMaterial({ color: 0x141414, metalness: 0.9, roughness: 0.35 })
+        new THREE.MeshStandardMaterial({ color: COL.charcoal, metalness: 0.9, roughness: 0.35 })
       );
       plat.position.y = p.y;
       plat.rotation.y = Math.PI / 6;
       world.add(plat);
       const ring = new THREE.Mesh(
         new THREE.TorusGeometry(p.r * 1.02, 0.015, 8, 72),
-        new THREE.MeshBasicMaterial({ color: COL.cyan, transparent: true, opacity: 0.35 })
+        new THREE.MeshBasicMaterial({ color: COL.amber, transparent: true, opacity: 0.35 })
       );
       ring.rotation.x = Math.PI / 2;
       ring.position.y = p.y + 0.1;
@@ -140,7 +139,7 @@ export function SecurityLandscapeCanvas({ scanActive = false }: { scanActive?: b
     // --- data pulses travelling along a few connections ---
     const pulses: { mesh: THREE.Mesh; a: THREE.Vector3; b: THREE.Vector3; t: number; speed: number }[] = [];
     const pulseGeo = new THREE.SphereGeometry(0.05, 8, 8);
-    const pulseMat = new THREE.MeshBasicMaterial({ color: COL.cyan });
+    const pulseMat = new THREE.MeshBasicMaterial({ color: COL.amber });
     const pulseCount = lowPower ? 6 : 12;
     for (let i = 0; i < pulseCount; i++) {
       const a = nodePositions[Math.floor(rand() * nodePositions.length)];
@@ -156,11 +155,11 @@ export function SecurityLandscapeCanvas({ scanActive = false }: { scanActive?: b
     const lens = new THREE.Group();
     const lensRing = new THREE.Mesh(
       new THREE.TorusGeometry(1.5, 0.05, 12, 96),
-      new THREE.MeshStandardMaterial({ color: 0x2a2a2a, metalness: 0.95, roughness: 0.2, emissive: COL.cyan, emissiveIntensity: 0.25 })
+      new THREE.MeshStandardMaterial({ color: 0x2a2a2a, metalness: 0.95, roughness: 0.2, emissive: COL.amber, emissiveIntensity: 0.25 })
     );
     const lensInner = new THREE.Mesh(
       new THREE.IcosahedronGeometry(0.85, 1),
-      new THREE.MeshStandardMaterial({ color: 0x0d0d0d, metalness: 0.9, roughness: 0.25, wireframe: true, emissive: COL.cyan, emissiveIntensity: 0.4 })
+      new THREE.MeshStandardMaterial({ color: 0x0d0d0d, metalness: 0.9, roughness: 0.25, wireframe: true, emissive: COL.amber, emissiveIntensity: 0.4 })
     );
     lens.add(lensRing, lensInner);
     lens.position.y = 3.1;
@@ -168,7 +167,7 @@ export function SecurityLandscapeCanvas({ scanActive = false }: { scanActive?: b
 
     // --- travelling scan waves (expanding rings) ---
     const waves: { mesh: THREE.Mesh; t: number }[] = [];
-    const waveMat = new THREE.MeshBasicMaterial({ color: COL.cyan, transparent: true, opacity: 0, side: THREE.DoubleSide });
+    const waveMat = new THREE.MeshBasicMaterial({ color: COL.amber, transparent: true, opacity: 0, side: THREE.DoubleSide });
     for (let i = 0; i < 4; i++) {
       const w = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 64), waveMat.clone());
       w.rotation.x = -Math.PI / 2;
@@ -183,11 +182,11 @@ export function SecurityLandscapeCanvas({ scanActive = false }: { scanActive?: b
     threatSpots.forEach((pos, i) => {
       const m = new THREE.Mesh(
         new THREE.OctahedronGeometry(0.16),
-        new THREE.MeshStandardMaterial({ color: 0x1a1a1a, emissive: i === 1 ? COL.amber : COL.rose, emissiveIntensity: 0.9, metalness: 0.6, roughness: 0.3 })
+        new THREE.MeshStandardMaterial({ color: 0x1a1a1a, emissive: COL.amber, emissiveIntensity: 0.9, metalness: 0.6, roughness: 0.3 })
       );
       m.position.copy(pos).add(new THREE.Vector3(0, 0.55, 0));
       world.add(m);
-      threats.push({ mesh: m, base: m.position.clone(), phase: i * 2.1, color: i === 1 ? COL.amber : COL.rose });
+      threats.push({ mesh: m, base: m.position.clone(), phase: i * 2.1, color: COL.amber });
     });
 
     // --- ambient data particles ---

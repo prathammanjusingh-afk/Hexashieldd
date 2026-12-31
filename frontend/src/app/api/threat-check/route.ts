@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import dns from "dns/promises";
 import { validateTargetUrl } from "@/lib/url-validation";
+import { checkRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/client-ip";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,6 +14,15 @@ export async function POST(req: NextRequest) {
     const validation = validateTargetUrl(rawDomain);
     if (!validation.valid) {
       return NextResponse.json({ error: validation.error || "Invalid domain" }, { status: 400 });
+    }
+
+    const clientIp = getClientIp(req);
+    const rl = checkRateLimit("threatCheck", clientIp, RATE_LIMITS.threatCheck);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: `Rate limit exceeded. Retry in ${rl.retryAfterSeconds} seconds.` },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+      );
     }
 
     const { hostname } = validation;

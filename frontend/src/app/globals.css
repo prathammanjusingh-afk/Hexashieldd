@@ -4,58 +4,52 @@
 
 @layer base {
   :root {
-    /* Premium black color system */
-    --bg-primary: #080A0C;
-    --bg-secondary: #0D1115;
-    --bg-card: #12171C;
-    --bg-elevated: #181F25;
-    --border-color: #29323A;
+    /* Premium near-black color system */
+    --bg-primary: #080909;
+    --bg-secondary: #111313;
+    --bg-card: #141616;
+    --bg-elevated: #1a1c1c;
+    --border-color: #2a2c2c;
 
     /* Typography colors */
-    --text-primary: #F4F6F8;
-    --text-secondary: #9AA5AE;
-    --text-muted: #68747E;
+    --text-primary: #f2f2f2;
+    --text-secondary: #a0a0a0;
+    --text-muted: #7a7a7a;
 
-    /* Silver / chrome accents */
-    --accent-white: #F1F4F6;
-    --accent-silver: #DCE2E9;
-    --accent-chrome: #E2E2E2;
-    --accent-graphite: #8A8A8A;
-
-    /* Technology accents — cyan interaction, arctic depth, amber warning */
-    --accent-cyan: #51B9D6;
-    --accent-arc: #51B9D6;
-    --accent-amber: #E9AE55;
+    /* Amber / Silver accents */
+    --accent-amber: #d99a42;
+    --accent-silver: #a0a0a0;
+    --accent-chrome: #e2e2e2;
 
     /* Functional status - used only for real security signals */
-    --accent-success: #43BE91;
-    --accent-warn: #E9AE55;
-    --accent-danger: #E87570;
+    --accent-success: #43be91;
+    --accent-warn: #d99a42;
+    --accent-danger: #e87570;
 
     /* Borders */
-    --border-hover: #444444;
+    --border-hover: #4a4a4a;
 
-    /* HSL values for Tailwind integration */
-    --background: 0 0% 2%;
-    --foreground: 0 0% 96%;
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 96%;
-    --popover: 0 0% 4%;
-    --popover-foreground: 0 0% 96%;
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 2%;
-    --secondary: 0 0% 6%;
-    --secondary-foreground: 0 0% 96%;
-    --muted: 0 0% 4%;
-    --muted-foreground: 0 0% 52%;
-    --accent: 0 0% 9%;
-    --accent-foreground: 0 0% 96%;
+    /* HSL values for Tailwind integration (mapping to new palette) */
+    --background: 0 0% 3%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 38 56% 56%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 0 0% 10%;
+    --accent-foreground: 0 0% 95%;
     --destructive: 0 72% 55%;
-    --destructive-foreground: 0 0% 96%;
-    --border: 0 0% 16%;
-    --input: 0 0% 16%;
-    --ring: 0 0% 75%;
-    --radius: 0.375rem;
+    --destructive-foreground: 0 0% 95%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 60%;
+    --radius: 0.5rem;
   }
 
   .dark {

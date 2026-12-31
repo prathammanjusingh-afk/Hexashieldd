@@ -573,9 +573,9 @@ export default function ReportDetailPage() {
                 Detected and missing headers
               </h3>
             </div>
-            {scan.missing_headers.length > 0 && (
+            {(scan.missing_headers ?? []).length > 0 && (
               <div className="flex flex-wrap gap-1.5">
-                {scan.missing_headers.map((hdr) => (
+                {(scan.missing_headers ?? []).map((hdr) => (
                   <span
                     key={hdr}
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[5px] bg-[#0D1115] border border-[#E87570]/35 text-xs font-mono text-[#E87570]"
